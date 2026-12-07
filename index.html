@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salemheckler — Mission Control</title>
+  <meta name="description" content="Сәлем, Heckler! XXI ғасырмен жақынырақ танысатын уақыт келді. Ғарыш, ЖИ, ғылым және экология туралы ғылыми-танымдық канал." />
+  <meta name="theme-color" content="#04060d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%235a0010%22/%3E%3Cg fill=%22%23fff%22%3E%3Crect x=%2216.5%22 y=%2230.5%22 width=%2211%22 height=%2215%22/%3E%3Crect x=%2272.5%22 y=%2230.5%22 width=%2211%22 height=%2215%22/%3E%3Crect x=%2216.5%22 y=%2254.5%22 width=%2211%22 height=%2215%22/%3E%3Crect x=%2272.5%22 y=%2254.5%22 width=%2211%22 height=%2215%22/%3E%3Crect x=%2229.5%22 y=%2246%22 width=%2241%22 height=%228%22/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,100..151,400..1000&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
+
+  <!-- ===== TOP STATUS BAR ===== -->
+  <div class="statusbar mono">
+    <div class="statusbar__left">МИССИЯ <span id="missionTimer">T+00:21:00</span> · СИГНАЛ: ҚАЗАҚСТАН</div>
+    <div class="statusbar__center"><span class="blink-dot"></span> ТІКЕЛЕЙ ЭФИР · ОРБИТА 01 · ЖҮЙЕ ТҰРАҚТЫ</div>
+    <div class="statusbar__right">КООРД: <span id="coords">44.85°N 65.51°E</span></div>
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header" id="header">
+    <a href="#top" class="logo">
+      <span class="logo__mark"><svg viewBox="12 25 76 50" aria-hidden="true"><rect x="16.5" y="30.5" width="11" height="15" rx="1.6"/><rect x="72.5" y="30.5" width="11" height="15" rx="1.6"/><rect x="16.5" y="54.5" width="11" height="15" rx="1.6"/><rect x="72.5" y="54.5" width="11" height="15" rx="1.6"/><rect x="29.5" y="46" width="41" height="8" rx="1"/></svg></span>
+      <span class="logo__text">SALEMHECKLER</span>
+    </a>
+    <nav class="nav mono" id="nav">
+      <a href="#modules" class="nav__link is-active">[01 ҒАРЫШ]</a>
+      <a href="#modules" class="nav__link">[02 ЖИ]</a>
+      <a href="#journal" class="nav__link">[03 ҒЫЛЫМ]</a>
+      <a href="#stage" class="nav__link">[04 СПИКЕР]</a>
+      <a href="https://www.tiktok.com/@salemheckler?_r=1&amp;_t=ZS-9C1i1eju1vI" target="_blank" rel="noopener" class="btn btn--lime nav__cta-mobile">ТІРКЕЛУ — TIKTOK →</a>
+    </nav>
+    <span class="online-pill mono"><span class="blink-dot"></span>ONLINE</span>
+    <a href="https://www.tiktok.com/@salemheckler?_r=1&amp;_t=ZS-9C1i1eju1vI" target="_blank" rel="noopener" class="btn btn--lime header__cta magnetic">ТІРКЕЛУ — TIKTOK <span class="arrow">→</span></a>
+    <button class="burger" id="burger" aria-label="Мәзір"><span></span><span></span><span></span></button>
+  </header>
+
+  <main id="top">
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <div class="hero__orbits" aria-hidden="true">
+        <svg class="orbit orbit--1" viewBox="0 0 1000 1000"><circle cx="500" cy="500" r="495" /></svg>
+        <svg class="orbit orbit--2" viewBox="0 0 1000 1000"><circle cx="500" cy="500" r="495" /></svg>
+        <svg class="orbit orbit--3" viewBox="0 0 1000 1000"><circle cx="500" cy="500" r="495" /></svg>
+        <span class="comet comet--1"></span>
+        <span class="comet comet--2"></span>
+      </div>
+      <span class="corner-plus corner-plus--tl">+</span>
+      <span class="corner-plus corner-plus--tr">+</span>
+      <span class="corner-plus corner-plus--bl">+</span>
+      <span class="corner-plus corner-plus--br">+</span>
+
+      <div class="hero__content">
+        <p class="eyebrow mono hero__eyebrow"><span class="eyebrow__plus">+/</span> ЫСЫРАП-01 · ҒЫЛЫМИ-ТАНЫМДЫҚ КАНАЛ</p>
+        <p class="eyebrow mono hero__eyebrow--mobile">// MISSION CONTROL · <span id="tminus">T-00:00:03</span></p>
+        <h1 class="hero__title display">
+          <span class="hero__line split" data-split>СӘЛЕМ,</span>
+          <span class="hero__line hero__line--lime split" data-split>HECKLER!</span>
+          <span class="hero__sphere" aria-hidden="true"></span>
+        </h1>
+        <div class="hero__bottom">
+          <p class="hero__lead reveal" style="--d:.9s">XXI ғасырмен жақынырақ танысатын уақыт келді!</p>
+          <div class="hero__actions reveal" style="--d:1.05s">
+            <a href="https://www.tiktok.com/@salemheckler?_r=1&amp;_t=ZS-9C1i1eju1vI" target="_blank" rel="noopener" class="btn btn--lime magnetic">
+              <svg class="ico" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>
+              TikTok-та көру
+            </a>
+            <a href="https://www.instagram.com/salemheckler?hvrq=bHo0bDBtdnh1aXh1" target="_blank" rel="noopener" class="btn btn--ghost magnetic">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              Instagram
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phone mockup -->
+      <div class="hero__device" id="device">
+        <div class="badge-live mono"><span class="blink-dot blink-dot--dark"></span> LIVE · ЭФИР</div>
+        <div class="phone">
+          <div class="phone__notch"></div>
+          <div class="phone__screen">
+            <div class="phone__top mono"><span><span class="blink-dot"></span> REC · REELS</span><span class="phone__count">12.6K</span></div>
+            <div class="phone__stars"></div>
+            <div class="rocket-orbit">
+              <svg class="rocket-orbit__ring" viewBox="0 0 220 220"><circle cx="110" cy="110" r="108" /></svg>
+              <span class="rocket-orbit__moon"></span>
+            </div>
+            <svg class="rocket" viewBox="0 0 120 160" aria-hidden="true">
+              <g class="rocket__flame">
+                <path d="M44 118 L60 156 L76 118 Z" fill="#ff5a36"/>
+                <path d="M52 118 L60 140 L68 118 Z" fill="#d9ff3a"/>
+              </g>
+              <path d="M60 6 C88 30 92 80 80 120 L40 120 C28 80 32 30 60 6 Z" fill="#0b1230" stroke="#fff" stroke-width="3"/>
+              <circle cx="60" cy="58" r="12" fill="#d9ff3a"/>
+              <path d="M40 92 L18 128 L42 118 Z" fill="#ff5a36"/>
+              <path d="M80 92 L102 128 L78 118 Z" fill="#ff5a36"/>
+            </svg>
+            <div class="phone__actions">
+              <svg viewBox="0 0 24 24" class="ph-ico ph-ico--heart"><path fill="currentColor" d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.3 4.5 7 4.5c2.1 0 3.6 1.2 5 2.9 1.4-1.7 2.9-2.9 5-2.9 3.7 0 6 3.8 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg>
+              <svg viewBox="0 0 24 24" class="ph-ico"><path fill="currentColor" d="M12 3C6.5 3 2 6.8 2 11.5c0 2.4 1.2 4.6 3.1 6.1L4 21l4.2-2c1.2.4 2.5.6 3.8.6 5.5 0 10-3.8 10-8.5S17.5 3 12 3z"/></svg>
+              <svg viewBox="0 0 24 24" class="ph-ico"><path fill="currentColor" d="M14 5l7 7-7 7v-4c-5 0-8.5 1.5-11 5 1-5 4-10 11-11V5z"/></svg>
+            </div>
+            <div class="phone__caption">Ай мен Марсты бірге зерттейміз</div>
+            <div class="phone__handle mono">@salemheckler</div>
+            <!-- mobile watch button -->
+            <div class="phone__watch mono">▶ WATCH</div>
+          </div>
+        </div>
+        <div class="float-card float-card--views">
+          <span class="mono float-card__label">ҚАРАЛЫМ</span>
+          <span class="display float-card__value"><span data-count="80" data-suffix="K+">0</span></span>
+          <span class="float-card__bar"><span></span></span>
+        </div>
+        <div class="float-card float-card--tele mono">
+          <span>ЖЫЛДАМДЫҚ: <b id="speed">7.8</b> КМ/С</span>
+          <span>БИІКТІК: <b id="alt">408</b> КМ</span>
+          <span class="lime">СТАТУС: ОРБИТАДА</span>
+        </div>
+      </div>
+
+      <a href="https://www.tiktok.com/@salemheckler?_r=1&amp;_t=ZS-9C1i1eju1vI" target="_blank" rel="noopener" class="btn btn--lime btn--xl hero__mobile-cta">ҰШЫРЫЛЫМҒА ҚОСЫЛ →</a>
+    </section>
+
+    <!-- ===== MARQUEE ===== -->
+    <div class="marquee marquee--lime" aria-hidden="true">
+      <div class="marquee__track display">
+        <span>ҒАРЫШ</span><i>✦</i><span>ЖАСАНДЫ ИНТЕЛЛЕКТ</span><i>✦</i><span>РОБОТОТЕХНИКА</span><i>✦</i><span>ЭКОЛОГИЯ</span><i>✦</i><span>СТАРТАП</span><i>✦</i><span>ЗЫМЫРАН</span><i>✦</i>
+        <span>ҒАРЫШ</span><i>✦</i><span>ЖАСАНДЫ ИНТЕЛЛЕКТ</span><i>✦</i><span>РОБОТОТЕХНИКА</span><i>✦</i><span>ЭКОЛОГИЯ</span><i>✦</i><span>СТАРТАП</span><i>✦</i><span>ЗЫМЫРАН</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ===== TELEMETRY ===== -->
+    <section class="section telemetry" id="telemetry">
+      <div class="section__head">
+        <div>
+          <p class="eyebrow mono reveal">// 02 · ТЕЛЕМЕТРИЯ</p>
+          <h2 class="h2 display reveal">ТЕЛЕМЕТРИЯ<span class="orange">.</span></h2>
+        </div>
+        <p class="section__note mono reveal">ДЕРЕКТЕР НАҚТЫ УАҚЫТТА ЖАҢАРТЫЛАДЫ<br />КАНАЛ: TIKTOK / INSTAGRAM</p>
+      </div>
+      <div class="tele-grid">
+        <article class="tele reveal" style="--d:0s">
+          <span class="tele__ch mono">CH-01</span>
+          <span class="tele__label mono">TIKTOK ЖАЗЫЛУШЫ</span>
+          <span class="tele__value display lime"><span data-count="12.6" data-decimals="1" data-suffix="K">0</span><sup>+</sup></span>
+          <svg class="spark" viewBox="0 0 260 60" preserveAspectRatio="none"><path class="spark__line lime-stroke" pathLength="1" d="M2 42 L32 37 L62 44 L96 22 L128 30 L160 10 L192 20 L224 4 L258 8"/><line class="spark__base" x1="0" y1="58" x2="260" y2="58"/></svg>
+        </article>
+        <article class="tele tele--alt reveal" style="--d:.1s">
+          <span class="tele__ch mono">CH-02</span>
+          <span class="tele__label mono">ЕҢ КӨП ҚАРАЛҒАН ВИДЕО</span>
+          <span class="tele__value display orange"><span data-count="80" data-suffix="K">0</span><sup>+</sup></span>
+          <svg class="spark spark--wave" viewBox="0 0 260 60" preserveAspectRatio="none"><path class="spark__line orange-stroke spark__wave" d="M0 30 Q16 0 32 30 T64 30 T96 30 T128 30 T160 30 T192 30 T224 30 T256 30 T288 30 T320 30 T352 30"/><line class="spark__base" x1="0" y1="58" x2="260" y2="58"/></svg>
+        </article>
+        <article class="tele reveal" style="--d:.2s">
+          <span class="tele__ch mono">CH-03</span>
+          <span class="tele__label mono">INSTAGRAM ЖАЗЫЛУШЫ</span>
+          <span class="tele__value display"><span data-count="6.1" data-decimals="1" data-suffix="K">0</span><sup class="lime">+</sup></span>
+          <svg class="spark" viewBox="0 0 260 60" preserveAspectRatio="none"><path class="spark__line white-stroke" pathLength="1" d="M2 52 L46 46 L88 48 L130 30 L172 32 L214 14 L256 8"/><line class="spark__base" x1="0" y1="58" x2="260" y2="58"/></svg>
+        </article>
+        <article class="tele tele--alt reveal" style="--d:.3s">
+          <span class="tele__ch mono">CH-04</span>
+          <span class="tele__label mono">INSTAGRAM ЖАЗБА</span>
+          <span class="tele__value display lime"><span data-count="470">0</span><sup>+</sup></span>
+          <svg class="spark" viewBox="0 0 260 60" preserveAspectRatio="none"><path class="spark__line lime-stroke" pathLength="1" d="M2 40 L34 40 L34 14 L66 14 L66 46 L98 46 L98 8 L130 8 L130 36 L162 36 L162 16 L194 16 L194 50 L226 50 L226 4 L258 4"/><line class="spark__base" x1="0" y1="58" x2="260" y2="58"/></svg>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== MODULES ===== -->
+    <section class="section modules" id="modules">
+      <div class="modules__head">
+        <h2 class="h2 h2--xl display reveal"><span>ҮШ</span><br />МОДУЛЬ</h2>
+        <p class="section__note mono reveal" style="--d:.15s">// 03 · ТАҚЫРЫПТАР. ҚЫЗЫҚТЫ ӘЛЕМГЕ ҮШ ЕСІК.</p>
+      </div>
+      <div class="modules__grid">
+        <article class="module module--space reveal-up tilt" style="--d:0s">
+          <div class="module__top mono"><span class="lime">МОДУЛЬ 01</span><span class="module__status"><i class="dot dot--lime"></i>МОДУЛЬ ҚОСУЛЫ</span></div>
+          <svg class="module__art planet" viewBox="0 0 320 180" aria-hidden="true">
+            <ellipse class="planet__orbit" cx="160" cy="92" rx="150" ry="48" transform="rotate(-14 160 92)"/>
+            <circle class="planet__body" cx="160" cy="92" r="72"/>
+            <path class="planet__band" d="M92 72 Q160 56 228 72" />
+            <path class="planet__band" d="M90 108 Q160 124 230 108" />
+            <circle class="planet__moon" r="9" cx="0" cy="0">
+              <animateMotion dur="7s" repeatCount="indefinite" path="M310 55 A150 48 -14 1 1 10 129 A150 48 -14 1 1 310 55" />
+            </circle>
+          </svg>
+          <span class="module__num display lime">01</span>
+          <h3 class="module__title display">ҒАРЫШ ЖӘНЕ АСТРОНОМИЯ</h3>
+          <p class="module__mtext">Ғаламның құпиялары мен ғарыш саласындағы соңғы жаңалықтар қарапайым тілде.</p>
+          <ul class="module__list">
+            <li>→ Ғарыштық миссиялар</li>
+            <li>→ Ай мен Марсты зерттеу</li>
+            <li>→ Blue Ghost аппараты</li>
+            <li>→ Space Perspective</li>
+            <li>→ Зымыран ұшырулар</li>
+            <li>→ Ғалам құпиялары</li>
+          </ul>
+        </article>
+
+        <article class="module module--ai reveal-up tilt" style="--d:.15s">
+          <div class="module__top mono"><span>МОДУЛЬ 02</span><span class="module__status"><i class="dot dot--dark"></i>МОДУЛЬ ҚОСУЛЫ</span></div>
+          <svg class="module__art neural" viewBox="0 0 220 180" aria-hidden="true">
+            <g class="neural__links">
+              <path d="M24 34 L100 10 M24 34 L100 66 M24 90 L100 66 M24 90 L100 122 M24 146 L100 122 M24 146 L100 178"/>
+              <path d="M100 10 L196 56 M100 66 L196 56 M100 66 L196 124 M100 122 L196 124 M100 178 L196 124 M100 122 L196 56"/>
+            </g>
+            <g class="neural__pulses">
+              <circle r="3.5"><animateMotion dur="2.2s" repeatCount="indefinite" path="M24 34 L100 66 L196 56"/></circle>
+              <circle r="3.5"><animateMotion dur="2.6s" begin=".6s" repeatCount="indefinite" path="M24 146 L100 122 L196 124"/></circle>
+              <circle r="3.5"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path="M24 90 L100 122 L196 56"/></circle>
+            </g>
+            <g class="neural__nodes">
+              <circle cx="24" cy="34" r="10"/><circle cx="24" cy="90" r="10"/><circle cx="24" cy="146" r="10"/>
+              <circle cx="100" cy="10" r="10"/><circle cx="100" cy="66" r="10"/><circle cx="100" cy="122" r="10"/><circle cx="100" cy="178" r="10" />
+              <circle class="out" cx="196" cy="56" r="10"/><circle class="out" cx="196" cy="124" r="10"/>
+            </g>
+          </svg>
+          <span class="module__num display">02</span>
+          <h3 class="module__title display">ТЕХНОЛОГИЯ ЖӘНЕ ЖИ</h3>
+          <p class="module__mtext">Жасанды интеллект пен болашақ технологиялары күнделікті өмірде қалай жұмыс істейді.</p>
+          <ul class="module__list module__list--plain">
+            <li>→ Жасанды интеллект жаңалықтары</li>
+            <li>→ Робот-химиктер</li>
+            <li>→ Стартаптар</li>
+            <li>→ Болашақ технологиялары</li>
+          </ul>
+        </article>
+
+        <article class="module module--eco reveal-up tilt" style="--d:.3s">
+          <div class="module__top mono"><span class="orange">МОДУЛЬ 03</span><span class="module__status orange"><i class="dot dot--orange"></i>МОДУЛЬ ҚОСУЛЫ</span></div>
+          <svg class="module__art leaf" viewBox="0 0 240 180" aria-hidden="true">
+            <path class="leaf__shape" pathLength="1" d="M90 6 C40 30 10 80 40 130 C58 158 76 170 90 176 C104 170 122 158 140 130 C170 80 140 30 90 6 Z"/>
+            <path class="leaf__vein" pathLength="1" d="M90 10 L90 176 M90 50 L48 36 M90 50 L132 30 M90 92 L40 70 M90 92 L142 66"/>
+            <g class="leaf__mol">
+              <line x1="186" y1="112" x2="208" y2="88"/><line x1="186" y1="112" x2="206" y2="134"/>
+              <circle cx="186" cy="112" r="8"/><circle cx="208" cy="86" r="6"/><circle cx="208" cy="136" r="6"/>
+            </g>
+          </svg>
+          <span class="module__num display orange">03</span>
+          <h3 class="module__title display">ҒЫЛЫМ ЖӘНЕ ЭКОЛОГИЯ</h3>
+          <p class="module__text">Күрделі жаңалықтарды қарапайым әрі қызықты тілмен түсіндіру. Ғылым — бәріне түсінікті.</p>
+          <p class="module__mtext">Табиғатты түсіну, планетаны сақтау және ғылымның қызықты әлемі.</p>
+          <span class="module__progress"><span></span></span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== JOURNAL / TIMELINE ===== -->
+    <section class="section journal" id="journal">
+      <p class="eyebrow mono center reveal">// 04 · БОРТТЫҚ ЖУРНАЛ</p>
+      <h2 class="h2 h2--xl display center journal__title reveal"><span>МИССИЯ</span> <span class="orange">ЖУРНАЛЫ</span></h2>
+
+      <div class="timeline" id="timeline">
+        <div class="timeline__rail"><span class="timeline__fill" id="timelineFill"></span><span class="timeline__start"></span><span class="timeline__end"></span></div>
+
+        <div class="tl-item tl-item--left">
+          <div class="tl-item__text">
+            <span class="mono lime tl-item__tag">T+01 · АЙҒА ҚОНУ</span>
+            <h3 class="display tl-item__title">BLUE GHOST</h3>
+            <p>Айға қонған аппарат — жаңа дәуірдің бастамасы.</p>
+          </div>
+          <div class="tl-item__device">
+            <svg viewBox="0 0 90 170"><circle cx="45" cy="45" r="18" class="st-white"/><g class="lander"><path d="M28 132 L45 114 L62 132" class="st-lime"/><path d="M33 140 L30 154 M57 140 L60 154" class="st-lime"/></g><line x1="6" y1="158" x2="84" y2="158" class="st-dim"/></svg>
+          </div>
+          <span class="tl-item__node mono">01</span>
+        </div>
+
+        <div class="tl-item tl-item--right">
+          <div class="tl-item__text">
+            <span class="mono orange tl-item__tag">T+02 · СТРАТОСФЕРА</span>
+            <h3 class="display tl-item__title">SPACE PERSPECTIVE</h3>
+            <p>Стратосфера саяхаты — Жерді жоғарыдан көру.</p>
+          </div>
+          <div class="tl-item__device">
+            <svg viewBox="0 0 90 170"><path d="M4 40 Q45 20 86 40" class="st-dim"/><g class="balloon"><circle cx="45" cy="80" r="22" class="st-orange"/><line x1="45" y1="102" x2="45" y2="146" class="st-dim"/><line x1="36" y1="146" x2="54" y2="146" class="st-dim"/></g></svg>
+          </div>
+          <span class="tl-item__node tl-item__node--orange mono">02</span>
+        </div>
+
+        <div class="tl-item tl-item--left">
+          <div class="tl-item__text">
+            <span class="mono lime tl-item__tag">T+03 · АВТОМАТТАНДЫРУ</span>
+            <h3 class="display tl-item__title">РОБОТ-ХИМИК</h3>
+            <p>Ғылымды автоматтандыру — тәжірибелер адамсыз жүреді.</p>
+          </div>
+          <div class="tl-item__device">
+            <svg viewBox="0 0 90 170"><g class="arm"><path d="M45 100 L45 50 L60 36" class="st-white"/><circle cx="62" cy="34" r="6" fill="#ff5a36"/></g><path d="M45 100 L26 140 L64 140 Z" class="st-lime"/></svg>
+          </div>
+          <span class="tl-item__node mono">03</span>
+        </div>
+
+        <div class="tl-item tl-item--right">
+          <div class="tl-item__text">
+            <span class="mono orange tl-item__tag">T+04 · САХНА</span>
+            <h3 class="display tl-item__title">INNOFEST</h3>
+            <p>Қызылордадағы фестивальде AI-медиа спикер ретінде.</p>
+          </div>
+          <div class="tl-item__device">
+            <svg viewBox="0 0 90 170"><g class="mic"><rect x="33" y="40" width="24" height="44" rx="12" class="st-orange"/><path d="M24 72 Q24 102 45 102 Q66 102 66 72" class="st-white"/><line x1="45" y1="102" x2="45" y2="130" class="st-white"/><line x1="30" y1="130" x2="60" y2="130" class="st-lime"/></g></svg>
+          </div>
+          <span class="tl-item__node tl-item__node--orange mono">04</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BIG ORANGE MARQUEE ===== -->
+    <div class="marquee marquee--orange" aria-hidden="true">
+      <div class="marquee__track marquee__track--reverse display">
+        <span>AI-МЕДИА СПИКЕР</span><i>✦</i><span>AI-МЕДИА СПИКЕР</span><i>✦</i><span>AI-МЕДИА СПИКЕР</span><i>✦</i>
+        <span>AI-МЕДИА СПИКЕР</span><i>✦</i><span>AI-МЕДИА СПИКЕР</span><i>✦</i><span>AI-МЕДИА СПИКЕР</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ===== STAGE / TICKET ===== -->
+    <section class="section stage" id="stage">
+      <div class="stage__text">
+        <p class="eyebrow mono reveal">// 05 · САХНА</p>
+        <h2 class="h2 display reveal">ҒЫЛЫМ<br />САХНАҒА<br />ШЫҚТЫ.</h2>
+        <p class="stage__lead reveal">Технология мен медианы біріктіретін іс-шарада AI-медиа спикер ретінде қатысады.</p>
+      </div>
+      <div class="ticket-wrap reveal-up">
+        <div class="ticket" id="ticket">
+          <div class="ticket__main">
+            <span class="mono ticket__kicker">ТЕХНОЛОГИЯ ЖӘНЕ МЕДИА · ІС-ШАРА</span>
+            <span class="mono ticket__kicker ticket__kicker--m">ADMIT ONE</span>
+            <h3 class="display ticket__title">INNOFEST<br />KYZYLORDA<br /><span class="orange">2026</span></h3>
+            <div class="ticket__meta mono">
+              <div><small>РӨЛІ</small>AI-МЕДИА СПИКЕР</div>
+              <div><small>ҚАЛА</small>ҚЫЗЫЛОРДА</div>
+              <div><small>КІРУ</small>ЕРКІН</div>
+            </div>
+            <span class="ticket__mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+          </div>
+          <div class="ticket__stub">
+            <span class="mono">№ 000-2026</span>
+            <div class="barcode"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span class="barcode__scan"></span></div>
+            <span class="mono">ӨТКІЗУ · ADMIT ONE</span>
+          </div>
+          <span class="ticket__shine"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PLATFORMS ===== -->
+    <section class="section platforms" id="platforms">
+      <p class="eyebrow mono reveal">// 06 · ПЛАТФОРМАЛАР</p>
+      <h2 class="h2 display platforms__mtitle">БІЗДІ<br />ТАП</h2>
+      <div class="platforms__box reveal-up">
+        <a class="platform platform--tiktok" href="https://www.tiktok.com/@salemheckler?_r=1&amp;_t=ZS-9C1i1eju1vI" target="_blank" rel="noopener">
+          <div class="platform__top">
+            <svg class="platform__icon" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>
+            <span class="pill mono">НЕГІЗГІ АУДИТОРИЯ</span>
+          </div>
+          <h3 class="display platform__name">TIKTOK</h3>
+          <p class="platform__desc">Қысқа бейнелер, ғылым мен ғарыш жаңалықтары.</p>
+          <div class="platform__stats">
+            <div><b class="display"><span data-count="12.6" data-decimals="1" data-suffix="K+">0</span></b><small class="mono">ЖАЗЫЛУШЫ</small></div>
+            <div><b class="display"><span data-count="80" data-suffix="K+">0</span></b><small class="mono">ҚАРАЛЫМ</small></div>
+          </div>
+          <span class="btn btn--dark">Парақшаға өту <span class="arrow">→</span></span>
+        </a>
+        <a class="platform platform--insta" href="https://www.instagram.com/salemheckler?hvrq=bHo0bDBtdnh1aXh1" target="_blank" rel="noopener">
+          <div class="platform__top">
+            <svg class="platform__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            <span class="pill pill--light mono">ҚОСЫМША АРНА</span>
+          </div>
+          <h3 class="display platform__name platform__name--outline">INSTAGRAM</h3>
+          <p class="platform__desc">Reels, stories және терең материалдар.</p>
+          <div class="platform__stats">
+            <div><b class="display lime"><span data-count="6.1" data-decimals="1" data-suffix="K+">0</span></b><small class="mono">ЖАЗЫЛУШЫ</small></div>
+            <div><b class="display orange"><span data-count="470" data-suffix="+">0</span></b><small class="mono">ЖАЗБА</small></div>
+          </div>
+          <span class="btn btn--ghost">Парақшаға өту <span class="arrow">→</span></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== FINAL CTA ===== -->
+    <section class="section launch" id="launch">
+      <div class="launch__orbits" aria-hidden="true">
+        <svg class="launch__orbit launch__orbit--1" viewBox="0 0 1000 1000"><circle cx="500" cy="500" r="495"/></svg>
+        <svg class="launch__orbit launch__orbit--2" viewBox="0 0 1000 1000"><circle cx="500" cy="500" r="495"/></svg>
+        <span class="launch__planet"><span class="launch__ring"></span></span>
+        <span class="comet comet--3"></span>
+      </div>
+      <p class="eyebrow mono reveal">// 07 · ҰШЫРУ РҰҚСАТЫ БЕРІЛДІ</p>
+      <div class="countdown display" id="countdown"><span>3</span><span>2</span><span>1</span></div>
+      <h2 class="launch__title display">
+        <span class="launch__line"><span>ЖАЗЫЛ.</span></span>
+        <span class="launch__line lime"><span>ҰШЫРЫЛЫМ</span></span>
+        <span class="launch__line launch__line--outline"><span>БАСТАЛДЫ.</span></span>
+      </h2>
+      <p class="launch__lead reveal">XXI ғасырмен жақынырақ танысатын уақыт келді!</p>
+      <a href="https://www.tiktok.com/@salemheckler?_r=1&amp;_t=ZS-9C1i1eju1vI" target="_blank" rel="noopener" class="btn btn--lime btn--lg magnetic launch__btn reveal">
+        <svg class="ico" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>
+        ТІРКЕЛУ — TIKTOK
+      </a>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <a href="#top" class="footer__brand"><span class="logo__mark logo__mark--sm"><svg viewBox="12 25 76 50" aria-hidden="true"><rect x="16.5" y="30.5" width="11" height="15" rx="1.6"/><rect x="72.5" y="30.5" width="11" height="15" rx="1.6"/><rect x="16.5" y="54.5" width="11" height="15" rx="1.6"/><rect x="72.5" y="54.5" width="11" height="15" rx="1.6"/><rect x="29.5" y="46" width="41" height="8" rx="1"/></svg></span><span class="mono lime">@salemheckler</span><span class="logo__text footer__mname">SALEMHECKLER</span></a>
+    <nav class="footer__nav mono"><a href="#modules">[ҒАРЫШ]</a><a href="#modules">[ЖИ]</a><a href="#journal">[ҒЫЛЫМ]</a><a href="#stage">[СПИКЕР]</a></nav>
+    <div class="footer__social">
+      <a href="https://www.tiktok.com/@salemheckler?_r=1&amp;_t=ZS-9C1i1eju1vI" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg></a>
+      <a href="https://www.instagram.com/salemheckler?hvrq=bHo0bDBtdnh1aXh1" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+    </div>
+    <p class="footer__copy mono">© 2026 СӘЛЕМ, ХЕКЛЕР!</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
